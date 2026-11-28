@@ -13,9 +13,11 @@ const panelId = useId()
 
 const MIN_ROW = 4
 
-/** Two rows on large screens. Nine technologies make three rows of three on medium ones. */
+/** Two rows on large screens and at most three on medium ones (nine make three rows of three). */
 const largeRow = computed(() => Math.max(MIN_ROW, Math.ceil(group.value.technologies.length / 2)))
-const mediumRow = computed(() => (largeRow.value > MIN_ROW ? 3 : MIN_ROW))
+const mediumRow = computed(() =>
+  largeRow.value > MIN_ROW ? Math.ceil(group.value.technologies.length / 3) : MIN_ROW,
+)
 
 const startsRow = (index: number, size: number) => index > 0 && index % size === 0
 </script>

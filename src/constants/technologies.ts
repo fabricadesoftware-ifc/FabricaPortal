@@ -35,7 +35,6 @@ export const technologyGroups: TechnologyGroup[] = [
       technology('Node.js', 'node'),
       technology('Express', 'express'),
       technology('C++', 'cpp'),
-      technology('Arduino', 'arduino'),
     ],
   },
   {
@@ -57,6 +56,7 @@ export const technologyGroups: TechnologyGroup[] = [
       technology('GitHub', 'github'),
       technology('GitHub Actions', 'github-actions'),
       technology('Docker', 'docker'),
+      technology('Arduino', 'arduino'),
       technology('Swagger', 'swagger'),
       technology('ESLint', 'eslint'),
       technology('Prettier', 'prettier'),
