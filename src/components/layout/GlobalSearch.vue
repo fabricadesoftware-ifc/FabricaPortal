@@ -113,7 +113,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onShortcut))
     <button
       ref="button"
       type="button"
-      class="group type-ui flex cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-[calc(0.5rem-1px)] transition-[border-color,background-color,scale] duration-200 ease-out hover:bg-white/5 active:scale-[0.98]"
+      class="group type-ui flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-[calc(0.5rem-1px)] lg:px-3.5 transition-[border-color,background-color,scale] duration-200 ease-out hover:bg-white/5 active:scale-[0.98]"
       :class="
         isOpen ? 'border-brand-orange/70 bg-white/5' : 'border-white/12 hover:border-white/25'
       "
@@ -126,9 +126,10 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onShortcut))
         name="search"
         class="size-4 transition-[rotate,scale] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:-rotate-12 motion-reduce:transition-none"
       />
-      Buscar
+      <span class="max-lg:sr-only">Buscar</span>
+      <!-- Only wide screens have room for the shortcut. -->
       <kbd
-        class="type-label ml-3 rounded border border-white/12 px-1.5 font-normal tracking-normal text-muted normal-case transition-colors group-hover:border-white/25 group-hover:text-white"
+        class="type-label ml-3 hidden rounded border border-white/12 px-1.5 font-normal tracking-normal text-muted normal-case transition-colors group-hover:border-white/25 group-hover:text-white 2xl:inline"
       >
         {{ isMac ? '⌘' : 'Ctrl' }} K
       </kbd>

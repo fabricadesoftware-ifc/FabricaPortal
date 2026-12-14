@@ -63,18 +63,26 @@ onBeforeUnmount(() => largeScreen.removeEventListener('change', onResize))
 </script>
 
 <template>
-  <!-- Covers the whole page, so the sticky navs follow the scroll. -->
+  <!--
+    Covers the whole page, so the sticky navs follow the scroll. Larger screens
+    lay the logo, the navbar and the weather side by side, so they never overlap.
+  -->
   <header
-    class="pointer-events-none absolute inset-0 z-50 px-(--page-padding) pt-8 md:pt-10 *:pointer-events-auto"
+    class="pointer-events-none absolute inset-0 z-50 px-(--page-padding) pt-8 *:pointer-events-auto md:grid md:grid-cols-[1fr_auto_1fr] md:items-start md:gap-4 md:pt-10"
   >
-    <RouterLink to="/" aria-label="Fábrica de Software — Início" class="absolute" @click="toTop">
+    <RouterLink
+      to="/"
+      aria-label="Fábrica de Software — Início"
+      class="absolute md:relative md:justify-self-start"
+      @click="toTop"
+    >
       <img :src="logo" alt="" width="63" height="44" class="h-14 w-auto" />
     </RouterLink>
 
     <nav
       ref="desktopNav"
       aria-label="Principal"
-      class="sticky top-10 mx-auto hidden w-fit items-center gap-1 rounded-xl border border-white/8 bg-surface p-1.5 md:flex"
+      class="sticky top-10 hidden w-fit items-center gap-1 rounded-xl border border-white/8 bg-surface p-1.5 md:flex"
       @pointerleave="hover.leaveAll"
     >
       <span
@@ -108,8 +116,8 @@ onBeforeUnmount(() => largeScreen.removeEventListener('change', onResize))
       <GithubButton class="ml-1" />
     </nav>
 
-    <!-- Needs the room beside the centered navbar. -->
-    <div class="absolute top-10 right-(--page-padding) hidden lg:block">
+    <!-- Needs the room beside the navbar. -->
+    <div class="hidden justify-self-end lg:block">
       <WeatherButton />
     </div>
 
